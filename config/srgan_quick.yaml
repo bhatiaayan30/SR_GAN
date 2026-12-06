@@ -1,0 +1,32 @@
+# Short CPU-friendly run for validating the end-to-end training pipeline.
+# This is a demo configuration, not a converged/high-quality SRGAN recipe.
+project:
+  seed: 42
+  checkpoint_dir: checkpoints
+  log_dir: logs_quick
+  result_dir: results/quick
+
+data:
+  train_hr_dir: Div2k/DIV2K_train_HR/DIV2K_train_HR
+  validation_hr_dir: Div2k/DIV2K_valid_HR/DIV2K_valid_HR
+  hr_patch_size: 96
+  scale_factor: 4
+  batch_size: 4
+  augment: true
+
+model:
+  generator_filters: 32
+  discriminator_filters: 32
+  residual_blocks: 8
+
+training:
+  pretrain_epochs: 3
+  finetune_epochs: 2
+  generator_learning_rate: 0.0001
+  discriminator_learning_rate: 0.0001
+  beta_1: 0.5
+  perceptual_weight: 1.0
+  adversarial_weight: 0.001
+  steps_per_epoch: 25
+  validation_steps: 3
+  sample_every_n_epochs: 1

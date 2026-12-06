@@ -1,0 +1,30 @@
+project:
+  seed: 42
+  checkpoint_dir: checkpoints
+  log_dir: logs
+  result_dir: results
+
+data:
+  train_hr_dir: Div2k/DIV2K_train_HR/DIV2K_train_HR
+  validation_hr_dir: Div2k/DIV2K_valid_HR/DIV2K_valid_HR
+  hr_patch_size: 96
+  scale_factor: 4
+  batch_size: 16
+  augment: true
+
+model:
+  generator_filters: 64
+  discriminator_filters: 64
+  residual_blocks: 16
+
+training:
+  pretrain_epochs: 100
+  finetune_epochs: 50
+  generator_learning_rate: 0.0001
+  discriminator_learning_rate: 0.0001
+  beta_1: 0.5
+  perceptual_weight: 1.0
+  adversarial_weight: 0.001
+  steps_per_epoch: 500
+  validation_steps: 25
+  sample_every_n_epochs: 5

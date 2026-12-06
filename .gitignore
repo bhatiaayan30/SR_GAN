@@ -1,0 +1,14 @@
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+Div2k/
+Div2k.zip
+checkpoints/*
+!checkpoints/.gitkeep
+logs/*
+!logs/.gitkeep
+results/*
+!results/.gitkeep
+*.weights.h5
+*.keras
